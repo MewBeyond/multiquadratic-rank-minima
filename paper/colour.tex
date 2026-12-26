@@ -1,0 +1,137 @@
+\page{Can individual minima occur together?}\label{sec:colour}
+
+The minimum of the largest point degree in Theorem~D involves a
+union of sign conditions. Minimizing each curve's corank separately
+is a different question. A graph gives examples in which the two
+problems have quite different answers.
+
+\begin{mainthm}[Simultaneous minima]\label{thm:colour}
+\claimI\ More precisely, let $G$ be any finite simple graph. There
+are rational elliptic curves $E_*$ of positive root number and $E_e$
+of negative root number for each edge $e$, all of $j$-invariant 1728.
+For every $n\ge1$ there is a multiquadratic field $K$ of degree
+$D=2^n$ with
+\begin{align*}
+ c(E_*/K)&=c(E_*/\Q),\\
+ c(E_e/K)&=c(E_e/\Q)+D/2-1\qquad(e\in E(G))
+\end{align*}
+if and only if $\chi(G)\le D$, where $\chi(G)$ denotes the chromatic
+number. These are the individual minima over \emph{all} such fields.
+There are no prescribed local restrictions.
+\end{mainthm}
+
+\lead{The cost of an improper colouring}
+Let $m_D(G)$ be the minimum number of monochromatic edges among all
+assignments of $D$ colours to the vertices, allowing unused colours.
+Put $\Delta_e(K)=c(E_e/K)-c(E_e/\Q)-D/2+1$. A more precise equality is
+\begin{equation}\label{eq:colcost}
+   \min_{K : \; c(E_*/K)=c(E_*/\Q)}
+                   \ \sum_{e\in E(G)}\Delta_e(K)=\frac D2\,m_D(G),
+\end{equation}
+with the same degree convention. The minimizing fields may also be
+required to have $E_*(K)=E_*(\Q)$.
+
+\lead{Unbounded first level}
+For $G$ complete on $2^{k-1}+1$ vertices, $k\ge1$, the first
+\emph{positive} level at which all the separate minima can hold is $k$.
+In particular, this level need not be bounded by the single-curve
+index bound. Starting from level $k$ they can hold along one nested
+tower. For a triangle the first level misses by one unit of total
+edge corank when the distinguished curve is held at its minimum.
+At level two all four curves can be minimized together.
+
+No rank hypothesis enters this result. If \textup{(P)} holds for
+the curves involved, the same conclusions hold for Mordell--Weil ranks.
+
+\page{A common sign character}\label{sec:graphcurves}
+
+For $a\ne0$ put $C_a:y^2=x^3+ax$. Choose distinct primes
+$p_v\equiv15\bmod16$, one for each vertex $v$. Write
+$\nu_v(d)=v_{p_v}(d)\bmod2$. First consider $C_2$ and
+$C_{2p_up_v}$ for the edge $uv$.
+
+\begin{lemma}\label{lem:common}
+There is a linear form $\tau$ on square classes, supported at
+$\infty$ and $2$ with real coefficient one, such that
+\begin{align*}
+ w(C_2^d)&=w(C_2)(-1)^{\tau(d)},\\
+ w(C_{2p_up_v}^d)&=w(C_2)(-1)^{\tau(d)+\nu_u(d)+\nu_v(d)} .
+\end{align*}
+\end{lemma}
+\begin{proof}
+A $2$-adic unit congruent to $1\bmod16$ is a fourth power.
+This follows by taking two successive square roots, the first
+congruent to $1\bmod8$. Thus all the models agree up to isomorphism
+at $2$. A twist of $C_2$ by $d$ has coefficient $2d^2$.
+Replacing $d$ by $-d$ does nothing. Twisting by the unramified
+quadratic class $5$ does not change the local sign on either $C_2$
+or $C_8$, since both conductor exponents are even.
+
+Here are details of the last check. The discriminants have valuations
+$9,15$ respectively. In Tate's algorithm $C_2$ has $v_2(b_8)=2$
+and type III. For $C_8$ the reduced cubic is $T^3$, the subsequent
+quadratic has a double root at zero, and $v_2(a_4)=3$ gives type
+$\mathrm{III}^*$. The numbers of components are $2,8$.
+The conductor formula gives exponent $8$ in both cases
+\cite[Chap.~IV, \S9]{silvermanadv}. The unramified twist rule multiplies
+the local sign by $(-1)^{v_2(N)}$ \cite{rootnumbers,rohrlich}.
+Thus the local sign ratio depends just on valuation parity. The
+additional Hilbert symbol in \eqref{eq:root} is also a character.
+Including the real sign gives $\tau$.
+
+At each of $p_u,p_v$ the coefficient has valuation $1$ or $3$
+after a squarefree twist. The types III and $\mathrm{III}^*$ both
+give $(-2/p)$ \cite[Prop.~3.1]{desj}. The two untwisted factors
+multiply to one. At each prime the ratio is one and the remaining
+symbol $(d,-1)_p$ is $(-1)^{v_p(d)}$. Now apply \eqref{eq:root}.
+\end{proof}
+
+Since $-7$ is a square at $2$, one has $\tau(-7)=1$.
+Choose $E_*$ to be the positive-sign member of $C_2,C_{98}$.
+Use the \emph{other} coefficient $b\in\{2,98\}$ for all the curves
+$E_{uv}=C_{b p_u p_v}$. Twisting by $-7$ changes only the constant
+in these sign formulas. This specifies the claimed family.
+
+\page{Valuations as vertex colours}\label{sec:colourproof}
+
+Write $K=\K V$ and choose a basis $d_1,\ldots,d_n$ of $V$.
+The colour of vertex $v$ is
+\[
+                      z_v=(\nu_v(d_1),\ldots,\nu_v(d_n))\in\F_2^n .
+\]
+A basis change permutes the colours by an invertible linear map.
+On $E_*$ the negative twists are exactly the classes with $\tau(d)=1$.
+If its corank stays fixed, parity and additivity force $\tau|_V=0$.
+For an edge $e=uv$ the negative twists then form
+\[
+               \ker\big((\nu_u+\nu_v)|_V\big).
+\]
+This kernel has size $D$ for $z_u=z_v$ and $D/2$ otherwise.
+The origin contributes its actual corank, so
+$\Delta_e(K)\ge(D/2)\ind_{z_u=z_v}$. Even without the restriction on
+$E_*$, the negative set is the kernel of the nonzero global linear
+form $\tau+\nu_u+\nu_v$. Consequently $q_e=2$, giving precisely the
+single-curve minimum asserted in Theorem~\ref{thm:colour}.
+
+\lead{Realizing a colouring}
+Conversely take any colours in $\F_2^n$. At step $j$ prescribe the
+valuation at each $p_v$ to be the $j$th bit of $z_v$. Prescribe
+positive real sign and trivial class at $2$, so $\tau(d_j)=0$.
+Any remaining local components can be fixed at zero.
+Include all vertex primes, even those of isolated vertices, in $S$.
+Apply Lemma~\ref{lem:pick} with these successive local columns.
+They need not be independent locally. The fresh pairs make the
+$d_j$ independent globally, and every nonzero class has corank at most one
+on every curve. All the inequalities for edges are equalities.
+All nonzero classes give corank zero on $E_*$, so
+Lemma~\ref{lem:inertia} with all pairs gives point stability on $E_*$.
+This proves \eqref{eq:colcost} and Theorem~\ref{thm:colour}.
+
+\lead{Persistence and abundance}
+Appending zero local columns preserves each inequality $z_u\ne z_v$.
+Hence a proper colouring persists at every higher level. For each
+fixed colouring the discriminant bounds of Theorem~\ref{thm:count}
+also apply. The proof in Section~\ref{sec:labels} allows any fixed
+list of columns. Under \textup{(P)}, every negative class contributes
+at least one to rank and each selected nonzero class contributes exactly
+its sign bit. The proof therefore carries over with $r$ in place of $c$.

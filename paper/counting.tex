@@ -1,0 +1,218 @@
+\page{How many minimizing fields?}\label{sec:count}
+
+The existential construction lets each new radical grow much faster than
+its predecessors. We now fix the degree and impose one discriminant
+bound on the entire field. Throughout, $n\ge1$ is fixed,
+\[
+       l=2^{n-1},\qquad m=2^n-1,\qquad
+       \kappa=m/l,\qquad \beta_n=\kappa-1+\kappa\log l.
+\]
+All logarithms are natural. Take $T$ and $b_1,\ldots,b_n$ as in
+Section~\ref{sec:tower}, with $T$ maximizing $q$ in the negative case
+and $T=\{0\}$ otherwise. Fix in advance $n$ disjoint pairs of odd
+primes of common good reduction outside $S$.
+
+\begin{mainthm}[Discriminant count]\label{thm:count}
+\claimH\ Let $N_n(X)$ count distinct fields $\K{V_n}$ of absolute
+discriminant at most $X$ admitting a basis with these local images,
+the prescribed pairs as coordinate valuations, and
+$c(E_i^d/\Q)\le1$ for every $i$ and $0\ne d\in V_n$.
+Then $N_1(X)\gg X$. For $n\ge2$ and each fixed $A\ge0$,
+\begin{equation}\label{eq:count}
+ \lim_{X\to\infty}
+ \frac{N_n(X)}{X^{1/l}(\log X)^{\beta_n}
+         \exp(A\sqrt{\log\log X})}=+\infty .
+\end{equation}
+The same bounds hold for any finite list of predicates satisfying
+\eqref{eq:thin} in place of the corank conditions.
+\end{mainthm}
+
+Every such basis gives all its initial levels and extends to a tower
+by Lemma~\ref{lem:pick}, enumerating the prescribed primes first.
+In particular, when every base sign is positive this counts fields
+with \emph{unchanged point groups}, simultaneously for the whole list.
+For a negative single curve it counts corank minimizers, and under
+\textup{(P)} also rank and point-degree minimizers.
+
+\lead{Comparison}
+For all multiquadratic fields of this degree the scale is
+$X^{1/l}(\log X)^{m-1}$ \cite[Thm.~3.1]{discs}. The smaller exponent
+$\beta_n$ does not give a positive proportion for $n\ge2$.
+Fischer and Nordentoft \cite[Thm.~1.1 and Cor.~1.2]{fn} study rank
+stability in abelian extensions, including results for groups of arbitrary
+exponent under additional hypotheses on one or two analytic-rank-zero
+curves. Here the group has exponent two, the number of curves is
+unrestricted and the base ranks can be positive. The lower bound in
+\eqref{eq:count} uses only qualitative density in the twist variable.
+
+\lead{The obstruction}
+A squarefree number with many prime factors has many allocations to
+quadratic subfields. A density-zero exceptional set can contain just such
+numbers. The ordinary unweighted count therefore cannot be obtained by
+multiplying separate density-one conclusions.
+
+\page{Prime labels and quadratic subfields}\label{sec:labels}
+
+Choose squarefree $R\le Y$ coprime to a fixed auxiliary integer $M$.
+For every $p\mid R$ choose a label
+$g_p\in\F_2^n\mathbin{\backslash}\{0\}$. It will be the column of valuation parities
+of the $n$ generators at $p$. Write
+\[
+                  r_i=\prod_{p\mid R,\ (g_p)_i=1}p.
+\]
+Initially multiply $r_i$ by the two prescribed primes for coordinate $i$,
+the required sign, and those finite primes in $S$ at which $b_i$ has
+odd valuation. The remaining mismatch in $B$ has positive real sign
+and unit square classes at every finite place in $S$.
+
+\lead{Finite corrections}
+For every possible mismatch fix a positive squarefree integer supported
+away from $S$ and the prescribed primes giving those local unit classes.
+The sieve in Lemma~\ref{lem:pick} supplies it. Include in $M$ the finite
+primes of $S$, all prescribed primes and the supports of \emph{all} these
+corrections. This choice precedes $R$. Multiply by the appropriate
+corrections, giving generators $d_i$. The valuation map at one prime of
+each pair is the identity matrix on this ordered basis. It gives
+independence and also recovers the basis uniquely from the field.
+The supports outside $M$ then recover $R$ and every label. In particular
+different labelled objects give different fields.
+
+For $x\in\F_2^n\mathbin{\backslash}\{0\}$ the quadratic class with coordinates $x$
+has signed squarefree representative of the form
+\[
+         \delta_x t_x,\qquad
+         t_x=\prod_{p\mid R,\ x\cdot g_p=1}p ,
+\]
+where $\delta_x$ belongs to a fixed finite set supported on $M$.
+It can depend on all the labels. Each $p\mid R$ occurs in exactly $l$
+of the $t_x$. By the conductor--discriminant formula, or
+\cite[\S5]{discs}, the absolute discriminant is at most $C_M R^l$,
+since it is the product of the fundamental discriminants in absolute
+value. Take $Y=(X/C_M)^{1/l}$.
+
+\lead{A weight with simple marginals}
+Give each labelling weight $l^{-\omega(R)}$, where $\omega$ counts
+distinct prime factors. Its total over the labellings of $R$ is
+$\kappa^{\omega(R)}$. Fix $x\ne0$ and a factorization $R=ts$.
+For each prime in $t$ there are exactly $l$ allowed labels with dot
+product one. For each prime in $s$ there are $m-l$ with dot product
+zero. Thus the total weight for $t_x=t$ equals
+\begin{equation}\label{eq:marginal}
+           (l/l)^{\omega(t)}((m-l)/l)^{\omega(s)}
+               =(\kappa-1)^{\omega(s)}.
+\end{equation}
+The variable tested for exceptions carries no multiplicity weight.
+
+\page{Removing the exceptional sets}\label{sec:deletebad}
+
+For $1\le z\le 2$ let
+\[
+ T_z(Y)=\sum_{\substack{R\le Y\\(R,M)=1}}\mu^2(R)z^{\omega(R)} .
+\]
+We need estimates uniform over this compact range. The proof uses
+only the prime number theorem and Mertens' estimates.
+
+\begin{lemma}\label{lem:momcount}
+Uniformly for $1\le z\le2$ and sufficiently large $Y$,
+\begin{equation}\label{eq:momcount}
+               T_z(Y)\asymp_M Y(\log Y)^{z-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding $z^{\omega(R)}=\sum_{d\mid R}\mu^2(d)(z-1)^{\omega(d)}$
+bounds the sum above by $Y\prod_{p\le Y}(1+(z-1)/p)$.
+For the lower bound put $P=Y^{1/40}$. On the divisors $t$ of the
+product of primes at most $P$ outside $M$, give $t$ probability
+proportional to $z^{\omega(t)}/t$. The normalizing sum is
+$\prod_{p\le P,\ p\nmid M}(1+z/p)\asymp_M(\log Y)^z$. Moreover
+\[
+        \mathbb E\log t=\sum_{p\le P,\ p\nmid M}\frac{z\log p}{p+z}
+                  \le 2\log P+O(1).
+\]
+At least half the mass has $t\le Y^{1/3}$ by Markov's inequality.
+For each such $t$ attach a prime in $(Y/(2t),Y/t]$. There are
+$\gg Y/(t\log Y)$ choices, all outside $M$ for large $Y$.
+The prime is uniquely recoverable as the largest factor.
+Summation proves the lower bound.
+\end{proof}
+
+\lead{Deleting bad labels}
+For each nonzero $x$ take the union of the exceptional sets in
+\eqref{eq:thin} over \emph{all} possible corrections $\delta_x$ and
+all predicates. Its count $B_x(Z)$ on positive squarefree $t\le Z$
+is $o(Z)$. For $n\ge2$ write $b=\kappa-1\in(0,1)$. Dropping
+coprimality in \eqref{eq:marginal} bounds the lost mass for this $x$ by
+\[
+    \sum_{s\le Y}\mu^2(s)b^{\omega(s)}B_x(Y/s)
+                          =o\bigl(Y(\log Y)^b\bigr).
+\]
+Indeed choose $Z$ with $B_x(u)\le\varepsilon u$ for $u\ge Z$.
+The terms $s\le Y/Z$ cost at most
+$\varepsilon Y\prod_{p\le Y}(1+b/p)$. The rest cost at most $ZY$,
+negligible for fixed $Z$. Sum over the fixed $m$ characters. When
+$n=1$ there is only $t_x=R$ and the loss is $o(Y)$, proving the
+linear bound directly.
+
+\page{Returning to the unweighted count}\label{sec:tilt}
+
+Let $n\ge2$, $L=\log\log Y$, $S_Y=Y(\log Y)^{\kappa-1}$, and
+$Z_R=(\omega(R)-\kappa L)/\sqrt L$. Use the total labelling weights
+divided by $S_Y$ as a finite measure $\nu$ on $R$.
+
+\begin{lemma}\label{lem:tail}
+For each fixed $H\ge0$ there is $c_H>0$ such that
+$\nu\{Z_R>H\}\ge c_H$ for all sufficiently large $Y$.
+\end{lemma}
+\begin{proof}
+Fix $u>0$. For large $Y$ both $\kappa e^{u/\sqrt L}$ and
+$\kappa e^{2u/\sqrt L}$ are at most two. By \eqref{eq:momcount},
+\[
+ \int e^{uZ_R}\,d\nu =
+ e^{-u\kappa\sqrt L}\frac{T_{\kappa e^{u/\sqrt L}}(Y)}{S_Y}
+ \asymp_M
+ \exp\bigl(\kappa u^2/2+O_u(L^{-1/2})\bigr).
+\]
+The comparison constants are independent of $u$. Also $\nu(\mathbb N)\ll_M1$.
+Choose $u$ so large that the lower bound eventually exceeds
+$e^{uH}\nu(\mathbb N)+1$. On $\{Z_R>H\}$ the integral of $e^{uZ_R}$ is then
+at least one, while its second moment is bounded in terms of $u,M$.
+Cauchy--Schwarz gives the claim.
+\end{proof}
+
+\lead{Proof of Theorem~\ref{thm:count}}
+Deleting bad labels costs $o(S_Y)$, so at least $c_HS_Y/2$ of good
+weight remains in this tail. Each object there has reciprocal weight
+at least $l^{\kappa L+H\sqrt L}$. Injectivity gives
+\[
+         N_n(X)\gg_H Y(\log Y)^{\kappa-1+\kappa\log l}
+                       \exp\bigl(H(\log l)\sqrt{\log\log Y}\bigr).
+\]
+Choose $H\log l>A$. Since $\log\log Y=\log\log X+O(1)$ this proves
+\eqref{eq:count}.
+
+\lead{Sharpness for qualitative density}
+Even the allowance of every \emph{fixed} $A$ is sharp in this model.
+Given any positive $A(X)\to\infty$, put $L_x=\log\log\max(3,x)$
+and choose a nonnegative nondecreasing $B(x)\to\infty$ bounded by
+$L_x^{1/6}$ and by $A(x)/(2\kappa\log l)$, using a tail infimum.
+On signed squarefree representatives impose the abstract predicate
+\[
+                  \omega(|d|)\le L_{|d|}+B(|d|)\sqrt{L_{|d|}} .
+\]
+This satisfies \eqref{eq:thin} by the second moment bound for
+$\omega$ \cite{tenenbaum}. Indeed on $[\sqrt X,X]$ the centers
+differ by $O(1)$ and the widths divided by $\sqrt{L_X}$ tend uniformly
+to infinity. Fixed translation is injective and increases height by
+at most a fixed factor.
+
+If all nonzero classes pass, let $R$ be the product of odd ramified
+primes. Then $R\le X^{1/l}$, every $|d|\le X$ and
+$l\omega(R)\le m(L_X+B(X)\sqrt{L_X})$. At most $4^n m^{\omega(R)}$
+ordered bases are possible, allowing signs and factors of two. Write
+$m^{\omega(R)}=\kappa^{\omega(R)}l^{\omega(R)}$ and apply
+\eqref{eq:momcount} with $M=1$. The upper bound is
+\[
+        \ll X^{1/l}(\log X)^{\beta_n}\exp\bigl(A(X)\sqrt{L_X}/2\bigr).
+\]
+Thus \eqref{eq:count} can fail with this growing $A(X)$. This obstruction
+gives no such upper bound for actual arithmetic ranks.

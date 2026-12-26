@@ -1,0 +1,124 @@
+\page{Local signs}\label{sec:local}
+
+Write the group $\D=\Q^\times/\Q^{\times 2}$ additively. Thus $0$ denotes the
+trivial class and $d+e$ is represented by the product of representatives.
+Fix a nonempty finite list $E_i/\Q$ and a finite set $S$ of places containing
+$\infty$, $2$ and all primes of bad reduction for the list. Put
+\[
+ B=\prod_{v\in S}\Q_v^\times/\Q_v^{\times 2},
+ \qquad \loc:\D\longrightarrow B.
+\]
+The real component has size two. An odd local component has size four,
+with coordinates given by valuation parity and unit square class.
+The dyadic component has size eight, with basis $-1,2,5$.
+Weak approximation gives surjectivity. Section~\ref{sec:select} gives its
+counting version.
+
+\begin{lemma}\label{lem:local}
+For each $i$ there is a bit $f_i:B\to\F_2$ with
+$w(E_i^d)=(-1)^{f_i(\loc d)}$. For a single curve, with its index suppressed,
+\begin{equation}\label{eq:root}
+ (-1)^{f(b)}=w(E)\prod_{v\in S} w_v(E^{b_v})w_v(E)\,(b_v,-1)_v .
+\end{equation}
+Here $(\,\cdot\,,\,\cdot\,)_v$ is the quadratic Hilbert symbol. In
+particular $f$ is a sum of a constant, the real sign bit and functions
+of individual finite components vanishing at zero.
+\end{lemma}
+
+\begin{proof}
+At an odd prime $p$ of good reduction the local ratio for an unramified
+twist is $1$. For a ramified quadratic character $\chi$ the unitary
+Weil representation before twisting is a sum of two unramified characters
+with product $1$. In the two epsilon factors the unramified contributions
+cancel. What remains is the square of the normalized quadratic Gauss sum,
+namely $\chi(-1)=(d,-1)_p$. This also works at $3$. See
+\cite{rohrlich,rootnumbers} for local conventions. Multiply the ratios
+over all places and use Hilbert reciprocity. The two local signs at the
+real place are both $-1$ and $(d,-1)_\infty$ is the sign of $d$.
+\end{proof}
+
+\lead{The index bound}
+Let $H=\{b\mid \exists i,\ f_i(b)=1\}$, suppose $0\in H$, and let
+$T\le U\le B$ satisfy $T\cap H=\{0\}$. Choose $i$ with $f_i(0)=1$.
+Then
+\[
+                     \sum_{t\in T} f_i(t)=1\quad\text{in }\F_2.
+\]
+If $|T|>8$, every single local projection has nonzero kernel on $T$.
+Translation by a nonzero kernel element pairs the arguments of that
+summand without fixed points. The constant also sums to zero, a
+contradiction. Thus $|T|\le8$, regardless of the size of $S$.
+For one curve with $U=B$, reversing only the real sign supplies an
+admissible line. For several curves, a positive sign at the origin for
+another curve may obstruct this line.
+
+\page{A test using local tables}\label{sec:test}
+
+In this section $w(E)=-1$ and $U=B$. Write
+\[
+ f(t,y,z)=1+t+g(y)+\sum_{p\text{ odd in }S}h_p(z_p),
+ \quad y\in\F_2^3,\quad z_p\in\F_2^2,\quad t\in\F_2 .
+\]
+The functions $g,h_p$ vanish at zero. Write $j(y)=\ind_{y\ne0}$.
+All linearity tests are over $\F_2$, so an individual test compares
+at most $8^2$ pairs of entries.
+
+\begin{prop}\label{prop:test}
+The maximum $q$ of $|T|$ over $T\cap H=\{0\}$ is given by the following
+rules.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q=2$ precisely when $g$ and all $h_p$ are linear.
+\item $q=8$ precisely when $\sum_y g(y)=1$ and either $g+j$ is
+linear or some $h_p$ is nonlinear.
+\item In all other cases $q=4$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Put $a(y,z)=g(y)+\sum h_p(z_p)$. On any avoiding space the restriction
+of $f$ is the delta function at zero. An affine function cannot do this on
+a plane of dimension two. Conversely, if $a$ fails additivity at $u,v$,
+these vectors are independent. On their span prescribe the linear real
+coordinate by $t(u)=1+a(u)$ and $t(v)=1+a(v)$. All three nonzero
+vectors then have positive sign. This proves (i).
+
+On a space of size eight all terms other than $g$ sum to zero by the
+pairing argument. The projection to $y$ must be bijective and $g$ must
+have odd weight. The space is therefore the graph of linear maps
+$t(y),z_p(y)$. Its defining identity is
+\begin{equation}\label{eq:graph}
+                  g(y)+j(y)=t(y)+\sum_p h_p(z_p(y)).
+\end{equation}
+When all $h_p$ are linear this is equivalent to linearity of $g+j$.
+When $g+j$ is linear take all $z_p=0$.
+
+Otherwise choose a nonlinear $h_p$. Up to a linear form it is the
+product of its two coordinates. The function $g+j$ has even weight and
+zero constant, so in its squarefree Boolean polynomial the cubic
+coefficient vanishes. Its quadratic part is
+$Axy+Bxz+Cyz$ in coordinates $x,y,z$. Modulo linear terms this is
+$(x+Cz)(y+Bz)$ if $A=1$ and $z(Bx+Cy)$ if $A=0$.
+Use these factors for the two coordinates at $p$, set the other odd
+coordinates to zero and absorb the linear remainder in $t$. This solves
+\eqref{eq:graph}. The index bound exhausts the remaining possibilities.
+\end{proof}
+
+\lead{Numerical checks}
+The table records normalized finite signs $(-1)^g,(-1)^{h_p}$, in
+binary order with first basis vector least significant. At $2$ use
+$(-1,2,5)$, and at odd $p$ use a nonsquare unit followed by $p$.
+All omitted components are constant. The two middle rows have the
+same dyadic table and different indices.
+\begin{center}
+\tighttable
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Curve & Dyadic & Odd component & $q$\\
+\midrule
+121.b2 & \texttt{++++++++} & $11$\quad\texttt{++--} & 2\\
+58.a1  & \texttt{++++-+++} & $29$\quad\texttt{+-++} & 8\\
+162.a1 & \texttt{++++-+++} & $3$\quad\texttt{++--}  & 4\\
+1800.j2 & \texttt{+-++--++} & constant & 8\\
+\bottomrule
+\end{tabular}
+\end{center}

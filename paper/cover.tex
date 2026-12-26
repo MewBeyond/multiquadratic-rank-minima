@@ -1,0 +1,150 @@
+\page{The covering argument}\label{sec:cover}
+
+For the rest of the paper a plane means a finite binary subspace, of any
+dimension. Fix $U\le B$ and suppose $0\in H$. For a plane $V\le\D$ with
+$\loc V\subseteq U$, put $A_V=V\cap\loc^{-1}H$. Only the next bound uses
+an arbitrary $V$. The construction of an extremal $V$ will require
+arithmetic information.
+
+\begin{lemma}\label{lem:cover}
+Let $q=\max\{|T|:T\le U,\ T\cap H=\{0\}\}$. Then
+\begin{equation}\label{eq:cover}
+ |A_V|\min(|V|,q)\ \ge\ |V|.
+\end{equation}
+If equality holds, $A_V$ is a subspace.
+\end{lemma}
+
+\begin{proof}
+Choose $W\le V$ of greatest size with $W\cap A_V=\{0\}$. The restriction
+of $\loc$ to $W$ is injective since its kernel is contained in $A_V$.
+Its image avoids every nonzero element of $H$, so $|W|\le q$.
+Every coset $x+W$ meets $A_V$. Otherwise $W\cup(x+W)$ would be a
+larger avoiding space. Thus $A_V+W=V$ and \eqref{eq:cover} follows.
+
+In the equality case each coset contains just one element of $A_V$.
+If $a,b\in A_V$ and $a+b\notin A_V$, their images modulo $W$ are
+independent. In $R=W+\langle a,b\rangle$ the four representatives are
+\[
+                  0,\qquad a,\qquad b,\qquad a+b+w
+\]
+for some $0\ne w\in W$. The last three are independent. A linear form
+on $R$ taking value one on all three has a kernel of dimension
+$\dim W+1$ avoiding $A_V$ away from zero. This contradicts maximality.
+\end{proof}
+
+The argument is a binary instance of the extremal geometry underlying the
+Bose--Burton theorem \cite{bb}. Here the local index $q$ replaces a
+dimension supplied in advance. If $|V|=2^n$ and $q=2^k$, put
+\[
+                 h_n=\frac{2^n}{\min(2^n,q)}=2^{\max(0,n-k)} .
+\]
+
+\lead{Equality in a rank bound}
+For one curve take any nonnegative integer function $r$ on $\D$ with
+$r(d)$ odd precisely when $f(\loc d)=1$. With $w(E)=-1$ we have
+\begin{equation}\label{eq:cost}
+             \sum_{d\in V}r(d)\ \ge\ r(0)+|A_V|-1
+                           \ \ge\ r(0)+h_n-1 .
+\end{equation}
+Equality at the right endpoint forces every nonzero twist to contribute
+its parity bit and the negative classes to form an $h_n$-element subspace.
+The base contribution $r(0)$ is never replaced by its parity.
+
+\page{Choosing one new square class}\label{sec:select}
+
+For $d\in\D$ write $|d|$ for the absolute value of its unique signed
+squarefree representative. Let $\mathcal S_X=\{d:|d|\le X\}$. Fix a list
+of predicates $G_i(d)$ such that, for each fixed $u\in\D$,
+\begin{equation}\label{eq:thin}
+ \#\{d\in\mathcal S_X:\ \neg G_i(d+u)\}=o(X).
+\end{equation}
+This condition is imposed separately on each $i,u$. Enumerate distinct
+odd primes outside $S$ by $p_0,p_1,\ldots$ and denote the parity of
+$p_j$-adic valuation by $\nu_j$.
+
+\begin{lemma}\label{lem:pick}
+Given a finite plane $V$, a prescribed $b\in B$ and a lower bound $a$,
+there is an index $j\ge a$ such that a positive lower density of
+$d\in\mathcal S_X$ satisfy
+\begin{align*}
+ &\loc d=b,\qquad \nu_j(d)=\nu_{j+1}(d)=1,\qquad
+                   \nu_i(d)=0\quad(i<j),\\
+ &G_i(d+u)\quad\text{for every curve }i\text{ and every }u\in V .
+\end{align*}
+Both $\nu_j$ and $\nu_{j+1}$ vanish on $V$. In particular $d\notin V$.
+\end{lemma}
+
+\begin{proof}
+Take $j\ge a$ beyond the supports of all the old classes. Impose the
+sign at infinity. At a finite place $\ell$ where a unit is required fix
+a representative modulo $\ell^2$ for odd $\ell$ or modulo $16$ at $2$.
+For valuation one fix $\ell$ times the desired unit, modulo $\ell^2$
+or $16$ respectively. At auxiliary primes require just one permissible
+residue in the same way. The Chinese remainder theorem produces, for
+the absolute value, a progression $r\bmod M$ with no forced square divisor
+and $\ell^2\mid M$ for every $\ell\mid M$.
+
+Count its squarefree terms by inserting $\sum_{s^2\mid n}\mu(s)$.
+Terms with $(s,M)>1$ disappear. For $(s,M)=1$ each inner count is
+$X/(Ms^2)+O(1)$. Summing and completing the series gives
+\[
+             \frac{X}{M}\prod_{\ell\nmid M}(1-\ell^{-2})+O_M(\sqrt X).
+\]
+The finite union of exceptional sets in \eqref{eq:thin} has size $o(X)$.
+The two chosen valuations then witness independence.
+\end{proof}
+
+\lead{Order of the quantifiers}
+The plane, all old translates and both primes are fixed before $X$ tends to
+infinity. The next choice may be arbitrarily large. This proof makes no
+assertion about the density of whole towers in a common height box or
+about twists by primes alone.
+
+\page{Nested realization}\label{sec:tower}
+
+Let $T\le U$ be any plane, write $k=\dim T$ and fix a basis
+$b_1,\ldots,b_k$. For $j>k$ set $b_j=0$. Index the new square classes by
+$1,2,\ldots$ independently of the indexing of primes.
+
+\begin{lemma}\label{lem:tower}
+Under \eqref{eq:thin} there are independent classes $d_j$ with
+$\loc d_j=b_j$. For $V_n=\langle d_1,\ldots,d_n\rangle$ every nonzero
+element satisfies every $G_i$. Each $d_j$ has a pair of distinct good
+odd primes, disjoint from every other pair, such that both valuation
+parities are the $j$-th coordinate on every $V_n$ containing $d_j$.
+For $J\le V_n$ put $J_0=J\cap\ker\loc$. Then
+\begin{equation}\label{eq:ker}
+ (V_n)_0=\langle d_{k+1},\ldots,d_n\rangle,\qquad
+ |(V_n)_0|\min(2^n,|T|)=2^n .
+\end{equation}
+An empty list spans $\{0\}$.
+\end{lemma}
+
+\begin{proof}
+Start with $V_0=\{0\}$. At step $j$ use Lemma~\ref{lem:pick} for
+$V_{j-1}$ and $b_j$, with lower bound strictly beyond the preceding
+pair. The new coset $d_j+V_{j-1}$ is disjoint from the old plane and
+satisfies all the predicates. Both chosen valuation maps vanish on the
+old plane and on all later basis vectors. This proves the assertion by
+recursion. Independence of the nonzero $b_j$ proves \eqref{eq:ker}.
+\end{proof}
+
+\lead{Negative origin}
+If $0\in H$ take $T$ attaining $q$. For every $J\le V_n$ we have
+$A_J=J_0$, since $H\cap T=\{0\}$. In particular the same tower attains
+equality in Lemma~\ref{lem:cover} at every level. More precisely,
+on $J_0$ all root numbers agree with their base values, and outside
+$J_0$ all root numbers are positive. With parity-controlled functions
+$r_i$ and $G_i(d)$ implying $r_i(d)\le1$, this yields
+\begin{equation}\label{eq:tuple}
+ \sum_{d\in J}r_i(d)=r_i(0)+f_i(0)(|J_0|-1)
+ \qquad\text{for every }i .
+\end{equation}
+In this formula the bit $f_i(0)$ is read as an integer in $\{0,1\}$.
+The simultaneous optimization concerns the union of active characters.
+No optimality of a weighted sum of ranks is required.
+
+\lead{Positive origins}
+If $0\notin H$, use $T=\{0\}$. Every nonzero selected twist has positive
+sign and contributes zero. The pairs of primes attached to \emph{all}
+directions will be used in the proof of integral stability.

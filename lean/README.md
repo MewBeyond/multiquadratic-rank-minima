@@ -1,0 +1,48 @@
+# Formalization and replay
+
+The project uses Lean 4.24.0. The dependency is Mathlib tag `v4.24.0`, pinned to commit [f897ebc](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). No sibling research project is imported.
+
+## Clean build
+
+From this directory, with Lean, Lake and Python 3.10 or newer installed, initialize the dependency and request the cached Mathlib objects.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake update
+lake exe cache get
+lake env python ../audit/replay.py
+```
+
+In PowerShell use this first command instead of `export`.
+
+```powershell
+[Environment]::SetEnvironmentVariable('LEAN_NUM_THREADS','1','Process')
+```
+
+With a prepared Lean dependency search path the last command can also be run directly as `python ../audit/replay.py`. The verifier builds in a fresh directory, one process at a time. On Windows it checks for fewer than three Lean processes and at least five GiB of free physical memory before every invocation. Run it when the host is available. It uses `-j1 --trust=0 -DwarningAsError=true` and checks each declaration in [Audit.lean](Audit.lean) against the reports of `#print axioms`. The only permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+The optional `--combined` switch uses a single process with the union of imports and separate local scopes. Use the modular replay for import isolation. A regular `lake build Minima` is also supported once the dependencies are present.
+
+The checked module reports for all 254 named theorems are recorded in [verification.txt](verification.txt). The replay reads the reports from the running checker. The archived text is for comparison and is never a proof input.
+
+## Proof structure
+
+* [Planes](Minima/Planes.lean), [Local](Minima/Local.lean), [Cover](Minima/Cover.lean) and [Rigidity](Minima/Rigidity.lean) give the index bound, the covering inequality and rigidity at equality. [Quadratic](Minima/Quadratic.lean) and [Classifier](Minima/Classifier.lean) handle the test for the unrestricted single curve.
+* [Selection](Minima/Selection.lean), [Fibres](Minima/Fibres.lean), [Markers](Minima/Markers.lean) and [Tower](Minima/Tower.lean) build a nested branch from individual translate densities. Every finite level records the valuation pairs.
+* [Points](Minima/Points.lean), [Extrema](Minima/Extrema.lean) and [Families](Minima/Families.lean) separate the upper bound from the positivity hypothesis for the lower bound. [Leading](Minima/Leading.lean) reduces the normalized product of ordinary leading-term ratios to its base factor.
+* [Example](Minima/Example.lean) checks the numerical rows using kernel reduction with the standard library. [Concrete](Minima/Concrete.lean) passes from those tests to the Selmer and group conclusions via `IsogenyData` and `Octic`.
+* [Separation](Minima/Separation.lean) and [Frobenius](Minima/Frobenius.lean) prove the signed row estimate, survival and generation. The row estimates are inputs.
+* [Labels](Minima/Labels.lean), [Counting](Minima/Counting.lean) and [Sieve](Minima/Sieve.lean) treat the character counts, cancellation of multiplicity weights, truncation, the two-moment tail bound and passage to distinct fields.
+* [Coordinates](Minima/Coordinates.lean) reads and lifts arbitrary local columns. [Colour](Minima/Colour.lean) proves the edge penalties and the necessary and sufficient colouring condition, using the sign identities in the section on the common sign character.
+* [Twins](Minima/Twins.lean) handles the non-CM pair, including a local two-prime lemma, exclusion of the competing point, density-one separation, and the construction of a point generating a compositum. The good reduction maps, sign change and prime divisibility sieve are inputs.
+* [Spectrum](Minima/Spectrum.lean) adds a version without two-torsion. It proves descent of every point and attainment by one point from a separating action for each excluded direction, the two-prime tests and the arithmetic eigenspaces.
+* [Synthesis](Minima/Synthesis.lean) continues an arbitrary admissible stage, computes the natural-number degree quotient, specializes the simultaneous corank and leading-term formulas on each subfield, and proves marker recovery for the field count.
+* [Threshold](Minima/Threshold.lean) forms the dual union, finds an avoiding space, and converts avoidance into a simultaneous cardinality formula on its annihilator. The pairing is assumed perfect.
+* [Inert](Minima/Inert.lean) proves the field and valuation obstructions, the size bound, the sign counts and the criterion for equality. The isogeny descent and parity interface is explicit.
+* [Mass](Minima/Mass.lean) checks the residue coefficients, combines prescribed-row asymptotics, proves the torsion divisibility argument and derives point descent from a single good odd prime for each excluded character.
+* [Halves](Minima/Halves.lean) proves the fixed-double criterion, a bound for the fields generated by halves of points, the exponent difference and the comparison of the two orders. It also verifies the unit obstructions modulo 32, the quotient size bound and the polynomial identities for the new point in Proposition 42.1. The coset representatives, the four geometric halves and the estimates for the two scales are explicit inputs.
+* [Central](Minima/Central.lean) checks 128 numerical records by kernel reduction. It proves the interval multiplication rule and deduces positivity, the two possible orders and their sum from explicit bounds. The finite summation, the analytic identities and the arithmetic interpretation are separate inputs. The final theorem in this file checks eight rational points for a different field.
+* [Theta](Minima/Theta.lean) checks all 121 initial coefficients including the constant term. One computation uses the elementary elliptic recurrence, the other uses binary representation numbers. The standard theta transformation and Sturm bound are paper inputs.
+* [Witness](Minima/Witness.lean) verifies sixteen integral quartics and the associated points, matches the character list and deduces the subfield and total ranks from the upper bounds, the implication from a point to positive rank on these rows, and the additive rank formula. The torsion and real component arguments are in the paper.
+
+The [claim index](Minima.lean) and [input guide](../docs/inputs.md) describe what the formal statements say. The arithmetic interpretation of the abstract data is proved in the paper or supplied by cited results. An explicit argument of a theorem is not a certification that its mathematical instantiation has been formalized.

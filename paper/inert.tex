@@ -1,0 +1,151 @@
+\page{A family closed under twisting}\label{sec:inert}
+
+Return to $E:y^2=x^3+15x^2+45x$ of Theorem~F.
+Let $\mathcal P$ consist of the odd primes with $(5/p)=-1$.
+Let $\mathcal D_5\le\D$ consist of both signs and all products
+of primes from $\mathcal P\cup\{2,5\}$. This family contains $3$
+and $7$. In particular it contains the entire plane of
+\eqref{eq:example}. Here the support condition concerns the
+signed squarefree representative.
+
+\begin{mainthm}[Uniform descent]\label{thm:inert}
+\claimM\ For every $d\in\mathcal D_5$,
+\[
+ |\Sel_2(E^d/\Q)|\le4,\qquad
+ c(E^d/\Q)=\frac{1-w(E^d)}2 .
+\]
+Under \cite[Thm.~1.1]{oalow}, every finite extension $\K V/\Q$ with
+$V\le\mathcal D_5$ has rank equal to analytic order and corank
+for $E$, finite $\Sha$ and the exact BSD leading term.
+\end{mainthm}
+
+\lead{An odd inert prime}
+Replace $3d$ by its signed squarefree representative $h$.
+The two models of Section~\ref{sec:example} become
+$y^2=x^3+Ahx^2+5h^2x$, for $A=5,-10$. The change of coordinates
+scales $x$ by a rational square. Thus $3$ needs no exceptional rule.
+As before a Selmer class has representative $t$ signed squarefree
+dividing $5h^2$. Suppose an odd prime $p\ne5$ divides $t$. Write
+$t=pT$, $h=pH$. In the local quartic
+\[
+              N^2=t u^4+Ah u^2v^2+(5h^2/t)v^4
+\]
+make $u,v$ primitive at $p$. Then $p\mid N$. Divide by $p$, multiply
+by $T$ and reduce modulo $p$. With $X=Tu^2$, $Y=Hv^2$ we get
+\[
+                 X^2+AXY+5Y^2=0,\qquad (X,Y)\ne(0,0).
+\]
+The discriminant is $5$ or $80$. Both are nonsquares, a contradiction.
+Hence $t$ is supported at $2$ and $5$.
+
+\lead{The prime five}
+Write $e=v_5(h)$ and $k=v_5(x)$ for a local point with $x\ne0$.
+In $x^2+Ahx+5h^2$ the three valuations are $2k,1+e+k,1+2e$.
+The unique least term is the first if $k\le e$ and the last otherwise.
+The ratio to that term lies in $1+5\Z_5$, hence is a square.
+Thus $x$ has local class $1$ or $5$. The same holds at the endpoints
+of the descent. Since $-1$ is square and $2$ nonsquare modulo $5$,
+only $1,-1,5,-5$ remain.
+
+\page{Recognizing every minimum}\label{sec:recognize}
+
+\lead{The real test}
+On one of the two models $Ah<0$. For this model $t<0$ is impossible
+in the real quartic. The product of the two isogeny Selmer sizes is at
+most eight. The same exact sequence as in Section~\ref{sec:explicit}
+gives $|\Sel_2|\le4$ and $c\le1$. Monsky gives the formula. Apply
+Section~\ref{sec:transfer} to all rational factors to obtain the
+conditional assertions of Theorem~\ref{thm:inert}.
+
+\lead{Relation to admissible primes}
+Simultaneous inertness in the two $2$-division fields is the admissibility
+criterion in Shu and Zhai \cite[Def.~1.1]{sz}. See also Cai, Li and
+Zhai \cite[Thm.~1.1, Rem.~1.3]{clz}. Under additional hypotheses
+\cite[Thm.~1.2]{sz} proves analytic and algebraic rank results for signed
+products and a second Heegner translate. Our elementary calculation
+concerns a specific curve with coincident division fields. It keeps
+both signs, the primes of bad reduction and all products at once.
+The unconditional assertion concerns Selmer groups.
+
+\lead{The sign function}
+Let $\pi:\D\to\Q_2^\times/\Q_2^{\times2}$ be localization, and put
+$\psi(d)=\ind_{d<0}+v_2(d)\bmod 2$. Then for every $d\in\D$,
+\begin{equation}\label{eq:hit5}
+                w(E^d)=(-1)^{\ind_{\pi(d)=0}+\psi(d)} .
+\end{equation}
+Indeed the only odd bad primes are $3,5$. The twist by $3$ has
+model $y^2=x^3+5x^2+5x$ with good reduction at $3$, so the normalized
+local summand there is constant by the good reduction rule.
+At $5$ a unit twist has type III and a ramified twist has type
+$\mathrm{III}^*$, since the minimal discriminant valuations are
+$3,9$. Both signs are $(-2/5)$ and the Hilbert correction is trivial
+\cite[Prop.~3.1]{desj}. Hence the exponent minus $\psi$ factors through
+$\pi$. On the plane of $-2,3,7$ the projection $\pi$ is bijective,
+$\psi$ vanishes and only the origin has negative sign by Theorem~F.
+This proves \eqref{eq:hit5}.
+
+\lead{The criterion}
+Let $V\le\mathcal D_5$ have size $2^n$ with $n\ge3$. If $\psi|_V$
+vanishes, its negative set is $V\cap\ker\pi$. Otherwise at least half
+the classes are negative. Indeed if $\psi$ is nonzero on this kernel
+then translating by a kernel element toggles the sign. If $\psi$
+vanishes on the kernel then every class with $\psi=1$ is negative.
+Thus the minimum $2^{n-3}$ is attained exactly when
+\begin{equation}\label{eq:surject}
+                 \psi|_V=0,\qquad |\pi V|=8 .
+\end{equation}
+
+\page{A tower given by primes}\label{sec:prime-tower}
+
+The construction here requires no density theorem about ranks.
+Write $V_0$ for the plane of $-2,3,7$ and $K=\K{V_0}$. Choose
+disjoint pairs of primes $p_i,q_i\in\mathcal P$ greater than $7$,
+with $p_i\equiv q_i\bmod24$. Set $r_i=p_iq_i$,
+$W_j=\langle r_1,\ldots,r_j\rangle$, $F_j=\K{W_j}$.
+One may start with $(13,37)$ and continue with consecutive pairs
+of primes $>37$ congruent to $13\bmod120$.
+
+\begin{prop}\label{prop:explicit}
+For every $j\ge0$, $[KF_j:\Q]=2^{3+j}$, and for every
+$J\le V_0+W_j$ one has
+\begin{equation}\label{eq:explicit}
+ c(E/\K J)=|J\cap W_j|,\qquad E(\K J)=E(\K{J\cap W_j}).
+\end{equation}
+In particular the corank on $KF_j$ is $2^j$. Under
+\cite[Thm.~1.1]{oalow} this is the actual and analytic rank, the
+exact leading term holds, and $\Sha$ is finite at every level.
+\end{prop}
+
+\begin{proof}
+Valuations prove independence. Each $r_i$ is positive, congruent to
+one modulo eight and a square at $3$. Thus $\psi=0$ on this plane
+and the dyadic kernel is exactly $W_j$. Apply
+Theorem~\ref{thm:inert} and \eqref{eq:hit5} to obtain the coranks.
+In particular $E(KF_j)$ and $E(F_j)$ have equal rank, since all
+characters outside $W_j$ have corank zero.
+
+The torsion in $E(KF_j)$ lies in $E(K)$. Indeed each pair has the
+same inertia action. Its difference on a torsion point is torsion,
+so the reduction argument of Lemma~\ref{lem:inertia} kills it.
+These actions generate $\Gal(KF_j/K)$. Hence the torsion has order
+two. As in Theorem~F, for $P\in E(KF_j)$ we have $\phi P\in E'(F_j)$.
+Its descent class is trivial over $KF_j$, so it is represented over
+$F_j$ by one of $1,-2,3,7,-6,-14,21,-42$.
+
+The real test leaves $1,3,7,21$. The field $F_j$ is unramified at
+$7$, so a local descent class there has even valuation, as in
+Section~\ref{sec:example}. This excludes $7,21$. At $3$ the field
+splits completely, and the row $d=1,A=-30,t=3$ excludes the last
+nontrivial class modulo nine. Thus $P$ differs from an $F_j$-rational
+lift by a rational kernel point. Intersect with $\K J$ to finish.
+\end{proof}
+
+For $r_1=481$ the first increase of actual rank is unconditional.
+On the model with coefficients $15r_1,45r_1^2$ the point
+\[
+           \left(-\frac{253669329}{221^2},\
+                        \frac{228827079261}{221^3}\right)
+\]
+satisfies the equation by substitution. After transfer it is
+nontorsion by the torsion calculation and has the new character.
+Consequently the degree-sixteen field has rank exactly two.

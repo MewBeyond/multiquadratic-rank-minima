@@ -1,0 +1,284 @@
+\page{A field with sixteen active characters}\label{sec:central}
+
+For the curve of Theorem~F we can determine actual ranks and analytic
+orders over every subfield in a finite example. The proof uses modularity
+over $\Q$, certified nonvanishing and the classical theorem of Gross,
+Zagier and Kolyvagin. Section~\ref{sec:sixteen} also proves the rank
+formula directly from coordinates. Both proofs are independent of
+the OpenAI manuscripts.
+
+\begin{mainthm}[A degree-128 example]\label{thm:central}
+\claimO\ More precisely take
+\[
+ V=\langle-2,3,5,7,17,23,37\rangle,\qquad L=\K V.
+\]
+For every $J\le V$ one has
+\[
+  r(E/\K J)=a(E/\K J)=c(E/\K J)=|J\cap\ker\pi|,
+         \qquad |\Sha(E/\K J)|<\infty .
+\]
+In particular all three numbers are $16$ over $L$. With the additional
+input \cite[Thm.~1.1]{oalow} the exact BSD leading term holds over
+each of these fields.
+\end{mainthm}
+
+The seven valuations at the indicated primes exhibit independence.
+We have $V\le\mathcal D_5$, $\psi|_V=0$ and $\pi V$ is full. Theorem~M
+and \eqref{eq:hit5} give the coranks. A negative character corresponds
+precisely to a positive odd representative congruent to one modulo eight.
+There are $16$ such representatives, including the identity. Proposition~\ref{prop:laststep}
+also gives $E(L)=E(\K{V\cap\ker\pi})+E[2]$, with index two over
+the subgroup from the degree-sixteen field.
+
+\lead{Conductors}
+Write $h$ for the signed squarefree part of $3d$. The rational factor
+is a twist of $E_0:y^2=x^3+5x^2+5x$ with twist parameter $h$.
+Its conductor is
+\[
+ N_d=\left(\frac{|h|}{\gcd(h,10)}\right)^2
+ \begin{cases}
+  1600&2\mid d,\\
+  200&d\equiv1\bmod4,\\
+  400&d\equiv3\bmod4 .
+ \end{cases}
+\]
+Indeed $E_0$ has discriminant $2000$ and conductor $400$.
+At $5$ the reduction types in Section~\ref{sec:recognize} have exponent
+two. Each odd $p\ne5$ dividing $h$ gives the ramified quadratic twist
+of a good curve, with tame inertia acting by the nontrivial sign and
+exponent two. At $2$ the following is the finite Tate algorithm
+calculation on $[0,15d,0,45d^2,0]$. A change by a local square preserves
+the entry.
+\begin{center}
+\tighttable
+\begin{tabular}{lccc}
+\toprule
+Representative at two & $1,5$ & $-1,-5$ & $2,-2,10,-10$\\
+\midrule
+Reduction type & III & II & $\mathrm I_0^*$\\
+Conductor exponent & 3 & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script checks the conductor and sign on all $128$ curves individually.
+
+\page{From the functional equation to finite tests}\label{sec:mellin}
+
+Write $L_d(s)=L(E^d/\Q,s)$, $c_d=2\pi/\sqrt{N_d}$, and suppress the
+subscript on $c_d$ within this calculation. Put $a_n=a_n(E^d)$.
+All the bad factors are additive. For odd $n$ we have
+\[
+              a_n=(h/n)a_n(E_0),\qquad a_{2n}=0 ,
+\]
+with the Jacobi symbol and the second identity valid for every index
+$2n$. This follows from the good-prime twist rule and the zero
+coefficients at the ramified primes. For $E_0$ use direct prime traces
+and
+\[
+ a_{pm}(E_0)=a_p(E_0)a_m(E_0)-
+        \ind_{p\mid m,\ p\ne5}\,p\,a_{m/p}(E_0)
+        \qquad(p\text{ odd prime}),
+\]
+with the last term omitted for a nonintegral index.
+
+\lead{Splitting the Mellin integral}
+Let $f(t)=\sum_{n\ge1}a_n e^{-cnt}$ and $w=w(E^d)$. The Fricke
+relation is $f(1/t)=wt^2 f(t)$. Splitting at one gives
+\[
+ c^{-s}\Gamma(s)L_d(s)
+          =\int_1^\infty f(t)(t^{s-1}+wt^{1-s})\,dt .
+\]
+For $w=1$ set $s=1$. For $w=-1$ the central value vanishes.
+Differentiate at one and integrate the $\log t$ term by parts.
+Absolute convergence allows summation and integration to be interchanged.
+With $A(t)=\sum_{n\le t}a_n/n$, the two tests are
+\begin{equation}\label{eq:mellin}
+\begin{aligned}
+ w=1\quad & L_d(1)=2\sum_{n\ge1}(a_n/n)e^{-cn},\\
+ w=-1\quad & L'_d(1)=2\sum_{n\ge1}(a_n/n)
+   \int_n^\infty e^{-ct}\frac{dt}{t}
+           =2\int_1^\infty A(t)e^{-ct}\frac{dt}{t}.
+\end{aligned}
+\end{equation}
+
+\lead{Truncation}
+Take odd $B$ as in Section~\ref{sec:rounding}, with $cB\ge24$.
+Use $n<B$ for the first test and $1\le t<B$ for the second.
+The bound $|a_n|\le \tau(n)\sqrt n\le2n$ follows from Hasse's
+bound and the local Euler factors. In particular $|A(t)|\le2t$.
+The respective absolute remainders are at most
+\begin{equation}\label{eq:tails}
+           4e^{-cB}/(1-e^{-c}),\qquad 4e^{-cB}/c .
+\end{equation}
+The second estimate includes the tail of every early summand. The
+integral itself is cut off at $B$.
+
+\page{Outward rounding and nonvanishing}\label{sec:rounding}
+
+All interval endpoints in \code{audit/central.py} are obtained with
+integer or rational arithmetic. Use units of $1/Q$ with $Q=2^{88}$,
+rounding lower endpoints down and upper endpoints up. For $\pi$ use
+$16\arctan(1/5)-4\arctan(1/239)$ with $24$ terms and the first omitted
+term. Bracket $Q\sqrt{N_d}$ between the integers
+$\lfloor\sqrt{Q^2 N_d}\rfloor$ and its successor. This gives
+$c_0/Q\le c\le c_1/Q$. Choose the least odd $B\ge24Q/c_0$.
+
+\lead{The exponential}
+For $e^{-x}$ use Taylor degrees $29$ and $28$ at the upper and lower
+arguments respectively. All arguments at initialization are between
+zero and one. Propagate $e^{-cn}$ from $n=1$ by multiplying successively
+by the enclosure of $e^{-2c}$, rounding after each multiplication.
+Use the appropriate endpoint of the product for each signed $a_n$.
+The last exponential at $B$ supplies the numerator in \eqref{eq:tails}.
+
+\lead{The integral}
+On $[n,n+2)$ with $n$ odd, $A$ is constant. Enclose it using the two
+running sums of rounded $a_n/n$. Subdivide each of the first $128$
+panels present into $256$ equal cells, propagating exponentials with
+step $2c/256$. Use one cell per panel afterwards. On $[u,v]$,
+$e^{-ct}/t$ lies between its values at $v$ and $u$.
+If $A\in[l,h]$ and the kernel lies in $[a,b]$ with $0\le a$, the
+product lies in
+\[
+          [\min(la,lb),\ \max(ha,hb)] .
+\]
+Multiply by the cell width. The cell sums retain units of $1/Q^2$
+until the final division. Double the truncated enclosures and widen
+by the respective errors in \eqref{eq:tails}.
+
+\begin{center}
+\tighttable
+\begin{tabular}{lrrr}
+\toprule
+Quantity & Characters & Least lower endpoint exceeds & At $d$\\
+\midrule
+$L_d(1)$  &112& $0.078$ & $-434010$\\
+$L'_d(1)$ &16 & $0.872$ & $506345$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cutoff reaches $46\,418\,291$. We use $2\,798\,704$ traces of
+$E_0$ at odd primes and $112\,495\,374$ odd indices over all twists.
+The exact endpoints are in \code{audit/central.json}.
+Thus the analytic orders are respectively zero and one. The classical
+rank-zero and rank-one theorem, recalled in \cite[\S1]{skinner},
+gives the same ranks and finite $\Sha$ on each rational factor.
+Apply Lemma~\ref{lem:sum} and the isogeny and restriction-of-scalars
+argument of Section~\ref{sec:transfer}. This proves Theorem~O, with
+\cite{oalow} needed only for its last assertion.
+
+\page{A second computation by theta series}\label{sec:theta}
+
+All coefficients used in the finite tests can also be obtained
+without a table of prime traces. Write $T_a=\sum_{j\in\Z}q^{aj^2}$.
+For odd $a,b$ define
+\[
+ \begin{aligned}
+ D_{a,b}&=T_aT_{4b}-T_{4a}T_b,\\
+ H_{a,b}&=T_{4a}T_{4b}+(T_a-T_{4a})(T_b-T_{4b}).
+ \end{aligned}
+\]
+In the representation $n=ax^2+by^2$, $D$ counts odd indices with
+sign $+1$ for $x$ odd and $-1$ for $y$ odd. The series $H$ counts
+all representations at even indices. Let $F_0=\sum_{n\ge1}a_n(E_0)q^n$.
+
+\begin{prop}\label{prop:theta}
+The newform of $E_0$ satisfies
+\begin{equation}\label{eq:theta}
+ \begin{aligned}
+ 4 F_0={}&D_{1,5}H_{1,5}+5D_{5,25}H_{5,25}\\
+        &+ D_{1,25}\bigl(2T_2T_{50}+2T_{10}^2-3H_{1,25}\bigr).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+Every product after expansion is the theta series of a positive
+diagonal quaternary form. Its four coefficients divide $100$,
+and their product is square. Its even Gram matrix $A$ thus has
+square determinant and $400 A^{-1}$ is integral with even diagonal.
+The classical theta transformation law
+\href{https://arxiv.org/abs/1802.03437}{(Rouse, Section 2)}
+puts every summand in $M_2(\Gamma_0(400))$ with trivial character.
+This space contains $F_0$ by modularity. Its
+\href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{Sturm bound}
+is $2\cdot400(1+1/2)(1+1/5)/12=120$.
+
+Here is a finite check through that bound. On the left count affine
+solutions over each prime field of good reduction through $120$.
+Subtract the count from the prime to obtain its trace. Extend by the
+recursion in Section~\ref{sec:mellin}, with zeros at multiples of
+two and five. On the right use $0\le x,y\le10$, doubling the
+multiplicity of each nonzero coordinate separately. Convolve the
+odd and even lists. Both sides vanish at every even index, including
+zero. At every one of the sixty odd indices the representation
+sum equals $4a_n(E_0)$. This comparison is checked
+in \code{Theta.elliptic} and \code{Theta.diagonal}.
+\end{proof}
+
+\lead{Full range check}
+After factoring out $q$, multiply in the variable $q^2$. A transform
+of length $2^{26}$ avoids wraparound in the three truncated products.
+Compute modulo the prime $2013265921$, with primitive root $31$.
+Since $|4a_n|\le8n$ and the modulus exceeds $16B$, the signed
+representative is unique. The resulting $23\,209\,145$ coefficients
+agree individually with the odd coefficients obtained by the elliptic
+recursion. This check includes composite indices.
+
+\page{Eight points without analytic input}\label{sec:eightpoints}
+
+The following different field admits a short certificate by coordinates.
+This also illustrates how new torsion can obstruct the descent conclusion
+of Theorem~N even when every rational rank is known.
+
+\begin{prop}\label{prop:eight}
+Let $W=\langle65,105,185\rangle$, $V_0=\langle-2,3,7\rangle$ and
+$U=V_0+W$. Then $[\K U : \Q]=64$. For every $J\le U$,
+\[
+                 r(E/\K J)=c(E/\K J)=|J\cap W|.
+\]
+In particular the full field has rank eight. The inclusion
+$E(\K W)\subset E(\K U)$ is strict.
+\end{prop}
+
+\begin{proof}
+The valuations at $13,3,37$ show that $W$ has dimension three.
+Every element maps to zero at two. As $\pi$ maps $V_0$ bijectively
+onto the dyadic group, the sum is direct, and $U\cap\ker\pi=W$.
+Here $U\le\mathcal D_5$ and $\psi|_U=0$. The corank assertion follows
+from Theorem~M and \eqref{eq:hit5}.
+
+In each row of the following table, direct substitution gives a point
+$(X/Z^2,Y/Z^3)$ on the indicated twist. The identity to check is
+\[
+             Y^2=X^3+15d X^2 Z^2+45d^2 X Z^4.
+\]
+\begin{center}
+\tighttable
+\begin{tabular}{rrrr}
+\toprule
+$d$ & $X$ & $Y$ & $Z$\\
+\midrule
+$1$     & $-9$         & $9$             & $1$\\
+$65$    & $-441$       & $4473$          & $1$\\
+$105$   & $-1125$      & $3375$          & $1$\\
+$185$   & $-795747681$ & $3347750099403$ & $641$\\
+$273$   & $-2099601$   & $1091701233$    & $41$\\
+$481$   & $-253669329$ & $228827079261$  & $221$\\
+$777$   & $-3969$      & $115101$        & $1$\\
+$50505$ & $-270372249$ & $1650732386499$ & $25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are precisely the eight characters of $W$. Transfer the point
+of each row to $E(\Q(\sqrt d))$. This field does not contain $\sqrt5$.
+By Section~\ref{sec:massfields} all its torsion has exponent two.
+The displayed $Y$ is nonzero, so the point has infinite order.
+Each of the eight eigenspaces therefore has rank one. Formula
+\eqref{eq:sum} proves the assertion for every subfield.
+
+Finally the product of $105$ and $21$ represents $5$ in $U$, whereas
+$5\notin W$. Thus $\K U$ contains the full two-torsion and $\K W$
+does not. This proves strictness.
+\end{proof}

@@ -1,0 +1,360 @@
+\page{Counting all minima with the specified support}\label{sec:mass}
+
+Keep $E$ and $\mathcal D_5$ from Theorem~\ref{thm:inert}. Fix $n\ge3$.
+Let $M_n(X)$ count fields $\K V$ of degree $2^n$ and absolute
+discriminant at most $X$ with $V\le\mathcal D_5$ and
+$c(E/\K V)=2^{n-3}$. These are global corank minimizers
+by Theorems~B and F. Write
+\[
+ l=2^{n-1},\qquad m=2^n-1,\qquad \alpha=m/2,\qquad
+ C_m=\lim_{s\downarrow0}s^\alpha\prod_{p\in\mathcal P}
+                               (1+m p^{-1-s}) .
+\]
+Let $b_n=(2^n-1)(2^n-2)(2^n-4)$ and $g_n=|\mathrm{GL}_n(\F_2)|$.
+
+\begin{mainthm}[Asymptotic formula]\label{thm:asymptotic}
+\claimN\ More precisely $0<C_m<\infty$ and
+\begin{equation}\label{eq:mass}
+ M_n(X)\sim
+ \frac{b_n(1+m/5)C_m}{16\,g_n\,4^n\,\Gamma(\alpha)\,l^{\alpha-1}}\,
+                  X^{1/l}(\log X)^{\alpha-1}.
+\end{equation}
+Let $B_n(X)$ count those of these fields for which at least one
+$J\le V$ fails
+\begin{equation}\label{eq:massdesc}
+                 E(\K J)=E(\K{J\cap\ker\pi}).
+\end{equation}
+Then
+\begin{equation}\label{eq:bad}
+             \frac{B_n(X)}{M_n(X)}\asymp_n
+                      (\log X)^{-2^{n-2}}.
+\end{equation}
+For $n=3$ the exceptions are exactly the fields containing $\sqrt5$.
+\end{mainthm}
+
+\lead{The parameters}
+By \eqref{eq:surject} the signed squarefree representatives of an
+ordered basis have the form
+\[
+ d_i=(-2)^{u_i}5^{v_i}\prod_{p\mid R}p^{(g_p)_i}
+      \quad (1\le i\le n),
+ \qquad  u,v,g_p\in\F_2^n,\quad g_p\ne0 ,
+\]
+where $R$ is squarefree on $\mathcal P$. Here entries in exponents
+are read as zero or one. The dyadic matrix must have rank three.
+Using $-2$ and the two unit coordinates as a basis for the target,
+its first row is $u$. Prescribing this matrix and $v$ fixes just the
+$n$ unit residues of the indicated products of odd inert primes
+modulo eight. Conversely these data suffice once the $d_i$ are
+independent. There are $b_n$ full-rank matrices by choosing the three
+independent rows successively. Each field has $g_n$ ordered bases.
+
+Unlike Theorem~H, \eqref{eq:mass} uses the explicit descent at every
+twist. In particular no exceptional-set density input is needed.
+The restriction on prime factors is essential to this count.
+
+\page{The harmonic count for each residue vector}\label{sec:harmonic}
+
+Let $U=(\Z/8\Z)^\times$ and $H=U^n$, written additively.
+For $a\in U$ and $g\in\F_2^n$ write $ga$ for the vector with components
+$g_i a$. Put $a_p=p\bmod8$. Let $A_h(R)$ count labellings of
+squarefree $R$ supported on $\mathcal P$ with $\sum g_p a_p=h$,
+and set it to zero otherwise. Then
+\[
+      A(R)=\sum_h A_h(R)=m^{\omega(R)}
+\]
+on the allowed support. Each residue $a$ occurs among $\mathcal P$
+with prime density $1/8$, by the prime number theorem modulo $40$.
+
+For a character $\chi$ of $H$ put $b_\chi(a)=\sum_{g\ne0}\chi(ga)$.
+As a sum over a binary vector space with the origin deleted, it
+is either $m$ or $-1$. With $s>0$,
+\[
+ \sum_{R\ge1}\frac{\sum_h\chi(h)A_h(R)}{R^{1+s}}
+       =\prod_{p\in\mathcal P}\left(1+\frac{b_\chi(a_p)}{p^{1+s}}\right).
+\]
+Its logarithm is $\alpha_\chi\log(1/s)+c_\chi+o(1)$, with
+$\alpha_\chi=\tfrac18\sum_{a\in U}b_\chi(a)$. Indeed the quadratic
+remainders in the logarithm are summable after finitely many primes.
+For each residue the prime sum of $p^{-1-s}$ is
+$\tfrac18\log(1/s)$ plus a constant and $o(1)$, by the character
+expansion modulo $40$ and nonvanishing of the nonprincipal
+Dirichlet functions at one. All Euler factors are positive.
+The trivial character gives $\alpha_\chi=\alpha$ and the positive
+limit $C_m$. For any other character at least one of the values
+$b_\chi(a)$ is $-1$, since the vectors $ga$ generate $H$.
+Inverting the characters gives
+\[
+       \sum_{R\ge1} A_h(R)R^{-1-s}\sim \frac{C_m}{4^n}s^{-\alpha}.
+\]
+
+\lead{Passing to a sharp cutoff}
+Write $L=\log Y$. Place mass $L^{-\alpha}A_h(R)R^{-1-1/L}$
+at $u=R^{-1/L}$ in $[0,1]$. Its $k$th moment tends to
+$C_m4^{-n}(k+1)^{-\alpha}$ for each integer $k\ge0$.
+These are the moments of the measure with density
+$C_m4^{-n}(-\log u)^{\alpha-1}/\Gamma(\alpha)$.
+Polynomial approximation gives weak convergence, including total
+mass. Integrate $u^{-1}\ind_{[e^{-1},1]}(u)$, bounded with a single
+discontinuity of zero limiting mass. This gives
+\begin{equation}\label{eq:harmonic}
+      \sum_{R\le Y}\frac{A_h(R)}R
+        \sim \frac{C_m(\log Y)^\alpha}{4^n\Gamma(1+\alpha)} .
+\end{equation}
+
+\page{Removing the harmonic weight}\label{sec:unsmooth}
+
+For fixed $z\ge1$ put $A^{(z)}(R)=z^{\omega(R)}$ on the same
+squarefree support and zero otherwise. The elementary upper bound
+\begin{equation}\label{eq:upper5}
+   \sum_{R\le Y} A^{(z)}(R)\ll_z Y(\log(2Y))^{z/2-1}
+\end{equation}
+follows by multiplying by $\log R$, summing over a distinguished
+prime divisor, and bounding the prime sum by Chebyshev:
+\[
+ \sum_{R\le Y} A^{(z)}(R)\log R
+ \ll zY\sum_{t\le Y}\frac{A^{(z)}(t)}t
+ \le zY\prod_{\substack{p\in\mathcal P\\p\le Y}}(1+z/p)
+ \ll_z Y(\log(2Y))^{z/2}.
+\]
+Here we used Mertens' estimate for fixed progressions.
+For $R\le\sqrt Y$ the same product bounds the unweighted sum by
+$O_z(\sqrt Y(\log(2Y))^{z/2})$. Divide by $\tfrac12\log Y$ on the rest.
+
+\lead{The distinguished prime}
+The exact logarithmic sum for a prescribed vector is
+\[
+ \sum_{R\le Y} A_h(R)\log R
+   =\sum_{a\in U}\sum_{g\ne0}\sum_{t\le Y} A_{h-ga}(t)
+       \sum_{\substack{p\in\mathcal P,\,a_p=a\\p\le Y/t,\,p\nmid t}}\log p .
+\]
+Dropping $p\nmid t$ costs at most
+\[
+ m^2\sum_{p\le\sqrt Y}\log p\,\sum_{r\le Y/p^2} A(r)
+   \ll_n Y(\log Y)^{\alpha-1}\sum_{p}\frac{\log p}{p^2}.
+\]
+For the enlarged sum replace the inner sum by $Y/(8t)$. For
+$t\le Y/Z$ the relative error is uniformly small for sufficiently
+large fixed $Z$. For $t>Y/Z$ the bound $O(Y/t)$ suffices, since the
+difference of the harmonic sums at $Y$ and $Y/Z$ in \eqref{eq:harmonic}
+is $o((\log Y)^\alpha)$ for fixed $Z$. Thus \eqref{eq:harmonic}
+gives the logarithmic sum asymptotic to
+\[
+              \frac{\alpha C_m}{4^n\Gamma(1+\alpha)}
+                           Y(\log Y)^\alpha .
+\]
+Partial summation now gives
+\begin{equation}\label{eq:unweighted5}
+          \sum_{R\le Y} A_h(R)\sim
+          \frac{C_m}{4^n\Gamma(\alpha)}Y(\log Y)^{\alpha-1}.
+\end{equation}
+Indeed the integral remainder after division by $\log Y$ is
+$O_n(Y(\log Y)^{\alpha-2})$. The leading coefficient is independent
+of $h$, including vectors with trivial coordinates.
+
+\page{From labels to fields and points}\label{sec:massfields}
+
+\lead{Discriminant}
+For independent rows of square classes the odd contribution to the
+absolute discriminant is $(5^{\ind_{v\ne0}}R)^l$ by the quadratic
+conductor formula. Each dyadic class occurs $2^{n-3}$ times among
+all characters because the dyadic matrix has full rank. The eight
+discriminant exponents at two are
+\[
+                   0,\ 0,\ 2,\ 2,\ 3,\ 3,\ 3,\ 3.
+\]
+They sum to sixteen. The trivial character gives zero and so may
+be included. Thus the exact bound on $R$ is
+\[
+       R\le Y_v=\frac{X^{1/l}}{16\cdot5^{\ind_{v\ne0}}}.
+\]
+Use this cutoff provisionally even for dependent tuples. If a
+nonempty product of the putative generators is trivial, every label
+lies in the kernel of a fixed nonzero linear form. There are at most
+$2^{n-1}-1$ choices per prime. Summing \eqref{eq:upper5} over the
+finitely many possible relations shows that dependent tuples are
+negligible in \eqref{eq:unweighted5}.
+
+\lead{Main term}
+Apply \eqref{eq:unweighted5} for each choice of the dyadic matrix and
+$v$. There are $b_n$ choices for the matrix and the sum of the
+factors $5^{-\ind_{v\ne0}}$ over $v$ is $1+m/5$.
+Also $\log Y_v\sim(\log X)/l$. Dividing by $g_n$ proves
+\eqref{eq:mass}.
+
+\lead{A uniform torsion bound}
+For any multiquadratic field $L$, even with arbitrary ramification,
+$|E(L)_{\rm tors}|$ divides four. Indeed the residue degrees are
+at most two. At the good primes $7,11$ the respective point counts
+over the prime fields are $10,8$, by direct enumeration. Hence over
+the fields of squared cardinality they are
+\[
+     \#E(\F_{7^2})=8^2-(-2)^2=60,\qquad
+     \#E(\F_{11^2})=12^2-4^2=128 .
+\]
+The prime-to-residue-characteristic injections give the bound,
+since $7\nmid128$ and $11\nmid60$. If $\sqrt5\notin L$ the torsion
+is exactly $\{O,(0,0)\}$. The residual quadratic has discriminant
+$45$ and the only possible double of a point of order four would
+be $(0,0)$. The duplication formula
+\[
+              x(2P)=\frac{(x(P)^2-45)^2}
+                       {4x(P)(x(P)^2+15x(P)+45)}
+\]
+would force $x(P)^2=45$, which is impossible.
+
+This changes the inertia argument. One good odd prime suffices
+to kill a torsion difference on this curve. Its order would divide
+four and a power of the odd residue characteristic.
+
+\page{Detecting a failure of descent}\label{sec:exceptional}
+
+Put $L=\K V$, $Y=V\cap\ker\pi$, $M=\K Y$ and $H'=\Gal(L/M)$,
+of order eight. By \eqref{eq:hit5} and Theorem~\ref{thm:inert} all
+rational eigenspaces for Mordell--Weil points are supported on $Y$.
+Thus, for $\sigma\in H'$ and $P\in E(L)$, the difference
+$\sigma P-P$ is torsion. Moreover \eqref{eq:massdesc} holds for
+every $J$ exactly when $E(L)=E(M)$, by intersection.
+
+\lead{A sufficient local test}
+For any good prime with label $g_p\in H'$ take $\sigma=g_p$,
+since the label gives the inertia action. Reduction kills the
+difference by the preceding bound. If such labels span $H'$, every
+point descends to $M$. Under \cite[Thm.~1.1]{oalow},
+Lemma~\ref{lem:point} then gives a point generating $\K{J\cap Y}$
+for each $J$.
+
+If spanning fails, a hyperplane of $H'$ contains all these labels.
+Hence four specified nonzero labels are absent at all good primes.
+Separate the possible label at $3$, the only bad prime in $\mathcal P$.
+The bound \eqref{eq:upper5} with $z=m-4$ gives
+$B_n(X)\ll_n X^{1/l}(\log X)^{\alpha-3}$.
+To get the sharp bound for $n>3$, we count fields of division points.
+
+\lead{A quadratic step}
+When descent fails, take $P\in E(L)$ outside $E(M)$ and
+$\sigma\in H'$ moving $P$. Put $F=L^{\langle\sigma\rangle}$.
+Then $[F : \Q]=2^{n-1}$, $L=F(P)$ and $2P\in E(F)$.
+Indeed all torsion on $E(L)$ is killed by two. This follows from
+the preceding bound when $\sqrt5\notin L$ and from the presence of
+all four points of $E[2]$ otherwise. Also $M\subseteq F$, so
+$r(E/F)=r(E/L)\le 2^{n-3}$.
+
+For fixed $F$ take representatives $Q$ of $E(F)/2E(F)$. There
+are at most $4\cdot 2^{2^{n-3}}$ such representatives. Write
+$2P=Q+2U$ with $U\in E(F)$. Then
+\[
+                   L=F(P-U),\qquad 2(P-U)=Q .
+\]
+Each $Q$ has four geometric halves in characteristic zero. Thus
+at most $16\cdot 2^{2^{n-3}}$ exceptional extensions can arise
+from a fixed $F$. This estimate requires no height bound.
+
+\page{The sharp order of the exceptional set}\label{sec:sharpfive}
+
+Put $m'=2^{n-1}-1$ and $\alpha'=m'/2$. The odd inert primes occurring
+in a basis of $F$ are a subset of those occurring in $V$. Their product
+is therefore at most $X^{1/l}/16$. For each such prime there are $m'$
+possible nonzero labels on an ordered basis of $F$. The two rows at
+$2$ and $5$ have boundedly many choices in fixed degree. Ignoring
+independence and using \eqref{eq:upper5} with $z=m'$ gives
+\begin{equation}\label{eq:sharpupper}
+             B_n(X)\ll_n X^{1/l}(\log X)^{\alpha'-1}.
+\end{equation}
+Here we used the bounded number of extensions per $F$ just proved.
+
+\lead{The obstruction at five}
+If $\sqrt5\in L$, new two-torsion prevents descent already for $J=V$,
+since $5$ is nontrivial at two. Conversely, when $n=3$ and
+$\sqrt5\notin L$, both torsion and rank are unchanged from $\Q$.
+Every $\phi P$ is then rational as in Section~\ref{sec:explicit}.
+Its class belongs to $\{1,5\}$ and is trivial over $L$. Hence it is
+one and $P$ is rational. Here $Y=0$, proving the characterization.
+
+Let $D_n(X)$ count the minimizers containing $\sqrt5$. Count ordered
+bases ending in $5$. Modulo $\pi(5)$ the first $n-1$ columns of the
+dyadic matrix must span a binary plane. There are
+$m'(m'-1)$ choices by the two independent rows, with $2^{n-1}$
+lifts of the columns. There are $2^{n-1}$ choices of the first
+entries of $v$, with last entry one. Each inert label is a nonzero
+vector of length $n-1$ followed by zero. The cutoff on $R$
+is $X^{1/l}/80$.
+
+Apply \eqref{eq:unweighted5} in dimension $n-1$ with $4^{n-1}$
+residue vectors. This cancels the two factors $2^{n-1}$. A relation
+involves at least one of the first $n-1$ basis elements, so its
+labels have at most $2^{n-2}-1$ choices per prime. Such tuples are
+negligible by \eqref{eq:upper5}. There are $g_n/m$ ordered bases
+ending in $5$ per field. Consequently
+\begin{equation}\label{eq:sharpfive}
+ D_n(X)\sim
+ \frac{m\,m'(m'-1)C_{m'}}{80\,g_n\,\Gamma(\alpha')\,l^{\alpha'-1}}
+                       X^{1/l}(\log X)^{\alpha'-1}.
+\end{equation}
+At $n=3$ the constant is $C_3/(640\Gamma(3/2))$.
+Since $D_n(X)\le B_n(X)$ and $\alpha-\alpha'=2^{n-2}$,
+\eqref{eq:mass} and \eqref{eq:sharpupper} give \eqref{eq:bad}.
+
+\page{The last possible quadratic step}\label{sec:unram}
+
+For a subspace $J\le\mathcal D_5$ with $\psi|_J=0$ put
+$Y=J\cap\ker\pi$, $Y^+=J\cap\pi^{-1}\langle\pi(5)\rangle$,
+$M=\K Y$ and $L=\K J$. Thus $M$ is totally real and two splits
+completely in $M$. The assertions below apply to every subfield of
+every minimizer counted in Theorem~N.
+
+\begin{prop}\label{prop:laststep}
+We have
+\[
+      E(L)=E(\K{Y^+}),\qquad [E(L):E(M)]\le2 .
+\]
+If $5\in J$, then $E(L)=E(M)+E[2]$ and the index is two.
+For each $n\ge4$ infinitely many degree-$2^n$ minimizers have
+index two without acquiring any new torsion.
+\end{prop}
+
+\begin{proof}
+Let $H=\Gal(L/M)$ and $T=(0,0)$. For $P\in E(L)$ and $\sigma\in H$,
+$\sigma P-P$ belongs to $E[2]$ by Section~\ref{sec:exceptional}.
+In fact it lies in $\langle T\rangle$. This is immediate if
+$\sqrt5\notin L$. Otherwise each $\sigma$ moving $\sqrt5$ fixes
+$\sigma P-P$ since $\sigma^2=1$ and the difference is killed by two.
+Its fixed subgroup in $E[2]$ is $\langle T\rangle$. Such elements
+generate $H$, since $5\notin Y$.
+
+Thus $\phi P\in E'(M)$. The descent map on $E'(M)$ induces an
+injection
+\[
+        E(L)/E(M)\hookrightarrow
+          (M^\times\cap L^{\times2})/M^{\times2}\simeq J/Y.
+\]
+Indeed a lift over $M$ differs by a rational kernel point. The
+class $dY$ of $\phi P$ gives $M(P)=M(\sqrt d)$, by the same lifting
+criterion over intermediate fields. The real test forces $d>0$,
+hence $d$ is odd. At two neither $3$ nor $7$ can occur. For either
+representative $t$, the primitive quartic in \eqref{eq:quartic} with
+$A=-30$ and twist one is nonsquare modulo eight for opposite parities.
+For odd $u,v$ its right side is $20$ modulo $32$ by expansion.
+This leaves just the classes of $1,5$ at two. Since $\pi$ is injective
+on $J/Y$, the bound and descent follow. If $5\in J$, the new
+two-torsion already supplies the extra coset.
+
+Take $J=\langle-2,p,37,777\rangle$ with a prime $p>37$ congruent
+to $3$ modulo $40$. Append $n-4$ distinct primes congruent to $17$
+modulo $40$. These independent classes satisfy \eqref{eq:surject}
+and exclude $5$. Yet $E'(M)$ contains the point
+\[
+       (X,-4),\qquad X=(29+\sqrt{777})/2
+               =37\bigl((1+\sqrt{777}/37)/2\bigr)^2 .
+\]
+Indeed $X^2-29X+16=0$. Its class is $37$, nontrivial at two but
+a square in $L$. Thus it lifts over $L$ and not over $M$.
+For an explicit lift choose
+\[
+        z=(\sqrt{37}+\sqrt{21})/2,\qquad
+        U=(X-15-4/z)/2,\qquad P=(U,zU).
+\]
+Then $z^2=X$, $U+15+45/U=X$ and $z(U-45/U)=-4$.
+These identities verify the point and its image for one sign of $\phi$.
+Dirichlet's theorem gives infinitely many choices.
+\end{proof}

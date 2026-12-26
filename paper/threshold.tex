@@ -1,0 +1,87 @@
+\page{The first simultaneous minimum}\label{sec:threshold}
+
+Return to the corank problem of Theorem~\ref{thm:colour}, now for
+arbitrary curves and a common allowed subspace $U$.
+For each curve of negative base sign compute its \emph{individual}
+$q_i$ in $U$. Let $s_j$ count those with $q_i=j$,
+$j\in\{1,2,4,8\}$, and put
+\[
+ q_*=\max(\{1\}\cup\{q_i\}),\qquad
+ B_*=1+s_2+3s_4+7\ind_{s_8>0}.
+\]
+Call a level successful if an admissible field at that level realizes
+every separate corank minimum, including those of the positive curves.
+
+\begin{mainthm}[Logarithmic bound]\label{thm:threshold}
+\claimL\ Suppose some level $N$ with $2^N\ge q_*$ is successful.
+Then the first successful level $m$ with $2^m\ge q_*$ satisfies
+\[
+              \log_2 q_* \le m \le \lfloor\log_2 B_*\rfloor .
+\]
+Every level from $m$ onwards is successful on one nested tower.
+Equality at the upper bound occurs for arbitrarily large $m$, even with
+$U=B$ and only $q_i=2$ for the negative curves.
+\end{mainthm}
+
+\lead{The kernels in a successful field}
+Take a witnessing $N$-plane $V$. By \eqref{eq:cost} and
+Lemma~\ref{lem:cover}, the negative classes for each negative origin
+form a subspace $K_i\le V$ of index $q_i$. All nonzero classes cost
+exactly the sign bit. For each positive origin every nonzero class
+costs zero. These conclusions concern the actual witness,
+irrespective of how it was constructed.
+
+\lead{Why all indices eight count once}
+Write $Y$ for the kernel on $V$ of the dyadic projection.
+If $q_i=8$, any element of $Y\mathbin{\backslash} K_i$ could be completed to a
+basis modulo $K_i$. The three lifts would span a space on which the
+$i$th sign bit is one only at zero. Every local summand would have
+a nontrivial kernel in its projection, including the dyadic summand
+by the choice of the first lift. Pairing as in Section~\ref{sec:local}
+gives a contradiction. Thus $Y\subseteq K_i$. Since $Y$ has index at
+most eight, equality holds. In particular an arbitrary number of
+index-eight conditions in a successful field share a single kernel.
+
+\page{Avoidance in the dual space}\label{sec:dual}
+
+In $V^*$ take $U_i=K_i^\perp$ for each negative origin.
+Write $A=\{0\}\cup\bigcup_i U_i$. By the preceding argument
+$|A|\le B_*$. Choose a largest $W\le V^*$ with $W\cap A=\{0\}$.
+As in the proof of Lemma~\ref{lem:cover}, every coset of $W$ meets
+$A$, so $|V^*|\le |A||W|$. Its annihilator $Z=W^\perp$ satisfies
+\[
+                 |Z|\le B_*,\qquad Z+K_i=V
+                   \quad\text{for every negative origin}.
+\]
+The latter identity follows since the annihilator of the sum is
+$W\cap U_i=0$. In particular $|Z|\ge q_*$ and every intermediate
+plane $Z\le J\le V$ still has $[J : J\cap K_i]=q_i$.
+All nonzero costs are inherited. This proves the bound on $m$.
+
+Start now with a successful $m$-plane. Adjoin a class with zero
+local image chosen by Lemma~\ref{lem:pick} with the existing plane
+as the old classes. The two cosets have the same sign pattern.
+The negative counts double as required, and each new contribution
+is its sign bit. The positive curves have no increase. Iteration
+gives the tower. The same argument works for actual rank under
+\textup{(P)}, using positivity for the lower bound and inherited
+equality on the old plane.
+
+\lead{Sharpness}
+Fix $k\ge1$ and distinct primes $p_1,\ldots,p_k\equiv15\bmod16$.
+Keep the positive curve $E_*$ of Section~\ref{sec:graphcurves}.
+For every nonempty $I\subseteq\{1,\ldots,k\}$ take
+\[
+               C_{a_I},\qquad a_I=2\prod_{i\in I}(-p_i),
+\]
+twisting by $-7$ if needed to obtain negative base sign.
+Each $-p_i$ is a dyadic fourth power, so the proof of
+Lemma~\ref{lem:common} gives sign bit
+$1+\tau+\sum_{i\in I}\nu_i$. The constant is fixed by the choice of
+twist. Every individual index is two. Keeping $E_*$ at its minimum
+requires $\tau|_V=0$. At a positive level the other minima require
+every nonempty sum of the $k$ valuation rows to be nonzero on $V$.
+Equivalently the rows must be independent. Hence $\dim V\ge k$.
+Prescribing the identity matrix of valuations, with positive real sign
+and trivial dyadic classes, realizes level $k$ by Lemma~\ref{lem:pick}.
+Here $s_2=2^k-1$ and $B_*=2^k$, as claimed.

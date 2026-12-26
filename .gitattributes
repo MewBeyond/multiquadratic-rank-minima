@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.lean text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.md text eol=lf

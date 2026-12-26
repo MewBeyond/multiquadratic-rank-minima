@@ -1,0 +1,98 @@
+\page{Main theorems}\label{sec:results}
+
+Let $E_1,\ldots,E_s$ be a nonempty finite list of elliptic curves over
+$\Q$. Write $A=\prod_i E_i$ and $w_i=w(E_i)$. In the binary space
+$\D=\Q^\times/\Q^{\times2}$ let $V$ run over subspaces of dimension
+$n\ge0$ and set $\K V=\Q(\sqrt d:d\in V)$. This describes every
+multiquadratic extension of degree $2^n$, including all its subfields.
+
+Let $\loc:\D\to B$ be localization at infinity, $2$ and all bad primes,
+optionally with finitely many extra places. Fix a subspace $U\le B$.
+Call $V$ admissible if $\loc V\subseteq U$. For instance, forcing
+zero coordinates at chosen primes imposes complete splitting there.
+Let $H\subseteq B$ consist of the classes giving negative twist sign for
+at least one curve, using \eqref{eq:root}. The base signs are read at zero.
+
+\begin{mainthm}[Local index]\label{thm:local}
+\claimA\ More precisely, if $0\in H$ set
+\begin{equation}\label{eq:q}
+ q=\max_{T\le U,\ T\cap H=\{0\}} |T|,\qquad
+ h=h_n=\frac{2^n}{\min(2^n,q)} .
+\end{equation}
+Every admissible $V$ has at least $h$ elements mapping into $H$.
+For a single curve and $U=B$, $q\in\{2,4,8\}$ and
+Proposition~\ref{prop:test} computes it using individual local tables.
+\end{mainthm}
+
+\begin{mainthm}[Corank]\label{thm:corank}
+\claimB\ In symbols, for $w(E)=-1$,
+\[
+    \min_V c(E/\K V)=c(E/\Q)+h-1,\qquad
+    \min_V r(E/\K V)\le r(E/\Q)+h-1 .
+\]
+Here $c$ is $\Z_2$-corank of $\Sel_{2^\infty}$ and $r$ is Mordell--Weil
+rank. For $w(E)=1$ both minima are their base values. The corank
+minimum is realized along one nested sequence $(V_n)_{n\ge0}$.
+\end{mainthm}
+
+\begin{mainthm}[Stability]\label{thm:stable}
+\claimC\ If every $w_i=1$, the nested admissible planes can be chosen with
+$\loc V_n=0$ and $A(\K{V_n})=A(\Q)$ for all $n$.
+The assertions so far use no input from the OpenAI manuscripts.
+\end{mainthm}
+
+\lead{The issue of division points}
+Equality of ranks alone need not give equality of groups.
+We arrange that two distinct primes of good reduction induce the same
+inertia action. If the action fixes a point modulo torsion, the difference must
+have order a power of each prime. It is therefore zero, including
+its entire $2$-primary part.
+
+\page{Point fields and additional results}\label{sec:more}
+
+For $0\in H$ write $J_0=J\cap\ker\loc$ and put
+$m_A(V)=\max_{P\in A(\K V)}[\Q(P):\Q]$. The point $P$ may have several
+components, one on each curve. Hypothesis \textup{(P)} says that
+$r(E_i^d/\Q)>0$ whenever $w(E_i^d)=-1$, for every $i,d$.
+
+\begin{mainthm}[Point fields]\label{thm:point}
+\claimD\ Explicitly,
+\[
+ \min_V m_A(V)=h_n,\qquad
+ \min_V r(E/\K V)=r(E/\Q)+h_n-1
+\]
+where the second formula is for a single negative curve with its own
+$q$. For the joint minimizing tower and every $J\le V_n$ one has
+\[
+    A(\K J)=A(\K{J_0}),\qquad \Q(P)=\K{J_0}\ \text{for some }P\in A(\K J).
+\]
+The group equality itself needs no \textup{(P)}. Under \textup{(P)},
+simultaneous point stability in degree $2^n$ is possible exactly when
+$2^n\le q$.
+\end{mainthm}
+
+\begin{mainthm}[Leading coefficients]\label{thm:bsd}
+\claimE\ Specifically, for the corank towers in Theorems~B--D, use
+\cite[Thm.~1.1]{oarank}, \cite[Thm.~1.1]{oasha} and
+\cite[Thm.~1.1]{oalow}. Then $a=r=c$ throughout and
+$\rho(E_i/\K J)=\rho(E_i/\Q)$ for every $J\le V_n$ with $\rho$ as in
+Section~\ref{sec:transfer}. This is one when $c(E_i/\Q)\le1$.
+\end{mainthm}
+
+\begin{mainthm}[Explicit stability]\label{thm:example}
+\claimF\ For $E:y^2=x^3+15x^2+45x$ and $K=\Q(\sqrt{-2},\sqrt3,\sqrt7)$,
+$r(E/\Q)=c(E/\Q)=1$, $q=8$ without local restrictions and
+$E(K)=E(\Q)$. This calculation is independent of all density and RH inputs.
+\end{mainthm}
+
+\begin{mainthm}[Signed test]\label{thm:frob}
+\claimG\ In the notation of Section~\ref{sec:testprimes}, take
+$\tau=1/(8D)$ and $D\eta\le X/9$ in Lemma~\ref{lem:test}. Then
+\[
+          M(\ind_C\ind_{\epsilon x_p>\tau})\ge X/(4D).
+\]
+For a non-CM curve the hypotheses of Section~\ref{sec:analytic} suffice
+when $X\ge B_wD^4\log^2(2DF)$. Both signs separately generate the
+Galois group after deletion of weight less than $X/8$ at the index-two
+scale and threshold $1/16$.
+\end{mainthm}

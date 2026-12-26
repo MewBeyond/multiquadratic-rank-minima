@@ -1,0 +1,118 @@
+\page{A degree-eight example}\label{sec:example}
+
+Consider the curve and field
+\begin{equation}\label{eq:example}
+ E\colon\ y^2=x^3+15x^2+45x,\qquad
+ K=\Q(\sqrt{-2},\sqrt3,\sqrt7).
+\end{equation}
+Translation $X=x+5$ gives $y^2=X^3-30X+25$, the model of
+\href{https://www.lmfdb.org/EllipticCurve/Q/1800/j/2}{LMFDB 1800.j2}.
+No database rank is needed in the proof. The three independent generators
+give the eight classes in the first row below.
+
+\begin{center}
+\tighttable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$d$ & $1$ & $-2$ & $3$ & $7$ & $-6$ & $-14$ & $21$ & $-42$\\
+\midrule
+Candidates per model & 8 & 16 & 8 & 16 & 16 & 32 & 16 & 32\\
+Survivors on $E^d$ & 4 & 2 & 2 & 2 & 2 & 2 & 2 & 2\\
+Survivors on $E^{\prime d}$ & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Isogeny descent}
+Write $E^d$ and its quotient $E^{\prime d}$ by $(0,0)$ in the common form
+$y^2=x^3+Ad x^2+45d^2 x$, with $A=15$ and $-30$ respectively.
+Write $\phi:E^d\to E^{\prime d}$ for the isogeny and $\widehat\phi$ for
+its dual. Both curves have just one nonzero rational point of order two,
+since $A^2-180$ is nonsquare. In the two standard descent maps
+\cite[Chap.~X, \S4]{silverman} a finite point with $x\ne0$ maps to
+the class of $x$, $O$ maps to $1$, and $(0,0)$ maps to $5$. The kernel
+is the image of the isogeny coming into the curve.
+
+The respective Selmer conditions require local solubility of
+\begin{equation}\label{eq:quartic}
+ N^2=t u^4 + Ad\,u^2v^2+(45d^2/t)v^4 .
+\end{equation}
+Take $t$ signed squarefree dividing $45d^2$. Indeed, at a prime not
+dividing $45d^2$ the valuation of a nonzero $x$ must be even. For a
+negative valuation the leading term has strictly smallest valuation,
+and for a positive one the linear term does. This also proves the
+restriction for all local Kummer classes simultaneously. Substituting
+$x=t(u/v)^2$ gives \eqref{eq:quartic}, including the endpoint classes
+by allowing $uv=0$.
+
+\lead{The finite certificate}
+At a prime power $m$ scale $u,v$ to have at least one unit.
+Dividing by its fourth power reduces the test to both quadratics
+\[
+       t z^2+Ad\,z+45d^2/t,\qquad (45d^2/t)z^2+Ad\,z+t,
+\]
+where $z$ runs through squares modulo $m$. A row is excluded when
+neither expression is ever a square. A real obstruction means both
+outer coefficients are negative and the middle one is nonpositive.
+
+\page{From local tests to all points}\label{sec:explicit}
+
+The following counts use only the indicated exclusion for each class.
+They do not presume that an unexcluded class has a rational point.
+\begin{center}
+\tighttable
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Test & $\infty$ & $4$ & $8$ & $9$ & $16$ & $25$ & $49$ & $64$ & Total\\
+\midrule
+Exclusions &72&36&8&44&36&42&12&4&254\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \code{audit/descent.csv} records $(d,A,t,m)$ with $m=0$ for the
+real test. Of the 288 candidates only $1,5$ remain in each row, together
+with $-1,-5$ for $(d,A)=(1,15)$. The two charts are evaluated in Lean.
+A separate integer check tests all primitive pairs modulo each indicated
+prime power.
+
+\lead{Coranks}
+Let $b_d,b'_d$ be the two survivor counts. The isogeny sequence from
+$0\to E^d[\phi]\to E^d[2]\to E^{\prime d}[\widehat\phi]\to0$ gives
+\[
+ 0\to E^{\prime d}(\Q)[\widehat\phi]/\phi E^d(\Q)[2]\to
+ \Sel_\phi(E^d)\to\Sel_2(E^d)\to\Sel_{\widehat\phi}(E^{\prime d}).
+\]
+Here Selmer groups are over $\Q$. Exactness at the middle terms follows
+also by imposing the local Kummer images in the cohomology sequence.
+The first group has order two. Consequently
+\[
+          2^{1+c(E^d/\Q)}\le |\Sel_2(E^d)|\le b_db'_d/2 .
+\]
+For the first inequality use the Kummer sequence at $2$ and the
+divisible subgroup of $\Sha[2^\infty]$. Thus $c=0$ on nontrivial
+classes and $c\le1$ on the base.
+
+\lead{Torsion and descent}
+The good primes $59,83$ split completely in $K$ by quadratic residues.
+Direct counts give $\#E(\F_{59})=48$ and $\#E(\F_{83})=82$.
+The prime-to-residue-characteristic injection at each prime bounds
+torsion by two, since neither prime divides the other count.
+Thus $E(K)_{\rm tors}=\langle(0,0)\rangle$. The rational point $(-9,9)$
+is nontorsion. Hence $r(E/\Q)=c(E/\Q)=r(E/K)=1$.
+Monsky now gives a negative sign only at the base. In particular
+$\loc$ injects on the eight classes and $q=8$.
+
+For $P\in E(K)$ every Galois difference is torsion, so
+$\phi P\in E'(\Q)$. Its descent class belongs to $\{1,5\}$ and becomes
+trivial over $K$. Since $5$ is outside the eight square classes, it was
+already trivial over $\Q$. A rational lift of $\phi P$ differs from
+$P$ by a rational kernel point. This proves $E(K)=E(\Q)$.
+
+\lead{A conditional consequence in unbounded rank}
+Continue this specific octic field by Lemma~\ref{lem:pick}, always
+choosing zero local image and requiring corank at most one.
+At each doubling the sign pattern repeats, and every class including
+the origin costs its sign bit. Thus in degree $2^{3+j}$ the corank
+is $2^j$. Assuming only \cite[Thm.~1.1]{oalow} among the OpenAI
+inputs, Section~\ref{sec:transfer} gives rank and analytic order
+$2^j$, finite $\Sha$ and the exact BSD formula at each level.
